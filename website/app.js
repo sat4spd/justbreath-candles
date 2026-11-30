@@ -279,7 +279,7 @@
     els.cat.value = "";
     els.wax.value = "";
     els.sort.value = "default";
-    els.hasImage.checked = false;
+    els.hasImage.checked = true;
     applyFilters();
   });
 
