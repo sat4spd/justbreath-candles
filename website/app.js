@@ -345,8 +345,9 @@
     if (e.key === "Escape" && !els.modal.hidden) closeModal();
   });
 
-  els.enquiryForm.addEventListener("submit", (e) => {
+  els.enquiryForm.addEventListener("submit", async (e) => {
     e.preventDefault();
+    const submitBtn = els.enquiryForm.querySelector('button[type="submit"]');
     const name = document.getElementById("eq-name").value.trim();
     const contact = document.getElementById("eq-contact").value.trim();
     const prod = document.getElementById("eq-product").value.trim() || "Candle Catalogue";
@@ -355,9 +356,42 @@
     const msg = encodeURIComponent(
       `New Candle Enquiry from ${name} (${contact})\nProduct: ${prod}\nQuantity: ${qty}\nNotes: ${notes}`
     );
-    els.enquiryStatus.hidden = false;
-    els.enquiryStatus.innerHTML = `Thank you, ${esc(name)}! <a href="https://wa.me/918105180539?text=${msg}" target="_blank" rel="noopener" style="color:#065f46;text-decoration:underline;">Send directly on WhatsApp (+91 8105180539)</a> or email <a href="mailto:candles@trivastu.com?subject=Quote%20Request&body=${msg}" style="color:#065f46;text-decoration:underline;">candles@trivastu.com</a>.`;
-    els.enquiryForm.reset();
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+    }
+
+    try {
+      const resp = await fetch("https://formsubmit.co/ajax/candles@trivastu.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name,
+          contact,
+          product: prod,
+          quantity: qty,
+          notes: notes || "—",
+          _subject: `New JUST breathe Enquiry: ${prod}`,
+          _template: "table",
+        }),
+      });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      els.enquiryStatus.hidden = false;
+      els.enquiryStatus.innerHTML = `Thank you, ${esc(name)}! Your enquiry has been sent to <strong>candles@trivastu.com</strong>. Need faster help? <a href="https://wa.me/918105180539?text=${msg}" target="_blank" rel="noopener" style="color:#065f46;text-decoration:underline;">Chat on WhatsApp (+91 8105180539)</a>.`;
+      els.enquiryForm.reset();
+    } catch (_) {
+      els.enquiryStatus.hidden = false;
+      els.enquiryStatus.innerHTML = `Could not auto-send right now. Please <a href="https://wa.me/918105180539?text=${msg}" target="_blank" rel="noopener" style="color:#065f46;text-decoration:underline;">send via WhatsApp (+91 8105180539)</a> or <a href="mailto:candles@trivastu.com?subject=Quote%20Request&body=${msg}" style="color:#065f46;text-decoration:underline;">email candles@trivastu.com</a>.`;
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send Enquiry via WhatsApp / Email";
+      }
+    }
   });
 
   // View-only Lookbook Canvas Viewer (blocks save/print/right-click inside viewer)
