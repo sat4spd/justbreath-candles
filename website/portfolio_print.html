@@ -1,0 +1,2145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>JUST breathe — Product Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #faf7f2;
+      color: #1c2420;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    h1, h2, h3, em { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 14mm 14mm;
+      page-break-after: always;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: #faf7f2;
+    }
+    .cover {
+      background: linear-gradient(160deg, #faf7f2 0%, #f3ede3 100%);
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      border: 12px solid #132a21;
+    }
+    .cover-logo {
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #ffffff;
+      box-shadow: 0 18px 40px rgba(19, 42, 33, 0.16);
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      font-size: 10pt;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #d97706;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .cover h1 { font-size: 44pt; color: #132a21; margin: 0 0 8px; line-height: 1; }
+    .cover-tag { font-size: 12pt; letter-spacing: 0.25em; color: #1f4a38; font-weight: 600; margin-bottom: 28px; }
+    .cover-sub { max-width: 135mm; font-size: 11pt; color: #5c6660; line-height: 1.65; margin-bottom: 36px; }
+    .cover-meta { border-top: 1px solid #d8cfc0; padding-top: 16px; font-size: 10pt; color: #132a21; font-weight: 600; }
+
+    .brand-page { justify-content: center; background: #ffffff; }
+    .brand-page h2 { font-size: 28pt; color: #132a21; margin: 0 0 14px; }
+    .brand-page p { font-size: 10.5pt; color: #4b5563; line-height: 1.7; margin-bottom: 18px; }
+    .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+    .pillar-box { background: #faf7f2; border: 1px solid #e6dfd3; border-radius: 12px; padding: 16px; }
+    .pillar-box h3 { font-size: 15pt; color: #132a21; margin: 0 0 6px; }
+    .pillar-box p { font-size: 9.2pt; margin: 0; color: #5c6660; }
+
+    .page-header, .page-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 8.5pt;
+      color: #6b7280;
+      border-bottom: 1px solid #e6dfd3;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+    .page-footer {
+      margin-top: auto;
+      margin-bottom: 0;
+      border-bottom: none;
+      border-top: 1px solid #e6dfd3;
+      padding-top: 6px;
+      padding-bottom: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: repeat(2, 1fr);
+      gap: 14px;
+      flex: 1;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e6dfd3;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      break-inside: avoid;
+    }
+    .card-img-wrap {
+      position: relative;
+      height: 66mm;
+      background: #ffffff;
+      border-bottom: 1px solid #f0ebe1;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+    .badge-id {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(19, 42, 33, 0.88);
+      color: #ffffff;
+      font-size: 7.5pt;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .badge-cat {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(254, 243, 199, 0.95);
+      color: #92400e;
+      font-size: 7.5pt;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .card-body {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-body h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: #132a21;
+      margin: 0 0 6px;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      font-size: 7.6pt;
+      color: #374151;
+      margin-bottom: 7px;
+    }
+    .desc {
+      font-size: 7.8pt;
+      color: #5c6660;
+      margin: 0;
+      line-height: 1.42;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <section class="page cover">
+    <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/logo.jpg" alt="JUST breathe" class="cover-logo" />
+    <div class="eyebrow">Bespoke Candle Collection &amp; Lookbook</div>
+    <h1>JUST <em>breathe</em></h1>
+    <div class="cover-tag">SCENT. SPARK. SERENITY.</div>
+    <p class="cover-sub">
+      A curated portfolio of artisanal soy wax, beeswax, pillar, decorative, tealight, and luxury gift-set candles — crafted for boutique retail, weddings, hospitality, and private-label gifting.
+    </p>
+    <div class="cover-meta">
+      114 Featured Candle Designs &bull; Instagram: @justbreath_____
+    </div>
+  </section>
+
+  <section class="page brand-page">
+    <div class="eyebrow">Our Craft &amp; Capabilities</div>
+    <h2>Botanical Wax, Thoughtful Design.</h2>
+    <p>
+      At <strong>JUST breathe</strong>, every candle is selected and crafted to bring warmth, calm, and refined fragrance into everyday spaces. From minimalist amber apothecary jars to sculptural floral and beeswax pillars, our portfolio serves personal gifting, luxury events, and custom-branded wholesale orders.
+    </p>
+    <div class="pillars">
+      <div class="pillar-box">
+        <h3>Natural Wax Formulations</h3>
+        <p>100% soy wax, pure beeswax, coconut blends, and clean-burning cotton or wooden wicks.</p>
+      </div>
+      <div class="pillar-box">
+        <h3>Signature Fragrance Families</h3>
+        <p>Lavender, Vanilla, Sandalwood, Rose, Citrus, Oud, Coffee, Cinnamon &amp; custom essential-oil blends.</p>
+      </div>
+      <div class="pillar-box">
+        <h3>Weddings &amp; Corporate Gifting</h3>
+        <p>Customisable tins, frosted glass jars, and curated multi-piece gift boxes for celebrations.</p>
+      </div>
+      <div class="pillar-box">
+        <h3>Private Label &amp; Customisation</h3>
+        <p>Bespoke labelling, colour matching, and tailored packaging for boutique &amp; hospitality brands.</p>
+      </div>
+    </div>
+    <div style="margin-top:28px;padding:18px;background:#132a21;color:#fff;border-radius:14px;">
+      <strong style="font-size:12pt;">Enquiries &amp; Custom Orders</strong>
+      <p style="color:#d1d5db;margin:6px 0 0;font-size:9.5pt;">
+        Reference any Product ID (e.g. <b>CAN-00001</b>) when messaging us on Instagram at <b>@justbreath_____</b> for samples, custom fragrances, or bulk quotes.
+      </p>
+    </div>
+  </section>
+
+  
+    <section class="page catalog-page">
+      <div class="page-header">
+        <span>JUST <em>breathe</em> &bull; Product Portfolio</span>
+        <span>Page 3</span>
+      </div>
+      <div class="grid">
+        
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00001.jpg" alt="Soy Wax Perfumed Wooden Candle" />
+        <span class="badge-id">CAN-00001</span>
+        <span class="badge-cat">Decorative</span>
+      </div>
+      <div class="card-body">
+        <h3>Soy Wax Perfumed Wooden Candle</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Colour:</b> White</span></div>
+        <p class="desc">Color: White; Type: Decorative; Is It Handmade: Handmade; Usage: Decoration</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00426.jpg" alt="Soy Wax Floating Candles - Natural Soy Wax, Handmade, Multi-color Varieties | Eco-friendly, Scented, Ideal For Serene Home Ambiance" />
+        <span class="badge-id">CAN-00426</span>
+        <span class="badge-cat">Floating</span>
+      </div>
+      <div class="card-body">
+        <h3>Soy Wax Floating Candles - Natural Soy Wax, Handmade, Multi-color Varieties | Eco-friendly, Scented, Ideal For Serene Home Ambiance</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Type:</b> Floating</span></div>
+        <p class="desc">Crafted with soy wax in a floating format designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00055.jpg" alt="Wholesale Christmas Decorative Santa Claus Scented Candles gift set scented candle" />
+        <span class="badge-id">CAN-00055</span>
+        <span class="badge-cat">Gift Set</span>
+      </div>
+      <div class="card-body">
+        <h3>Wholesale Christmas Decorative Santa Claus Scented Candles gift set scented candle</h3>
+        <div class="specs"><span>Handcrafted Candle Collection</span></div>
+        <p class="desc">Curated gift set candle designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00051.jpg" alt="Wax Filled Glass Candles" />
+        <span class="badge-id">CAN-00051</span>
+        <span class="badge-cat">Other</span>
+      </div>
+      <div class="card-body">
+        <h3>Wax Filled Glass Candles</h3>
+        <div class="specs"><span>Handcrafted Candle Collection</span></div>
+        <p class="desc">Curated other candle designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+      </div>
+      <div class="page-footer">
+        <span>SCENT. SPARK. SERENITY.</span>
+        <span>@justbreath_____</span>
+      </div>
+    </section>
+    
+
+    <section class="page catalog-page">
+      <div class="page-header">
+        <span>JUST <em>breathe</em> &bull; Product Portfolio</span>
+        <span>Page 4</span>
+      </div>
+      <div class="grid">
+        
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00002.jpg" alt="Rose Paraffin Wax 7 Chakra Candles With 7 Fragrances, Aroma" />
+        <span class="badge-id">CAN-00002</span>
+        <span class="badge-cat">Pillar</span>
+      </div>
+      <div class="card-body">
+        <h3>Rose Paraffin Wax 7 Chakra Candles With 7 Fragrances, Aroma</h3>
+        <div class="specs"><span><b>Wax:</b> Paraffin</span><span><b>Type:</b> Pillar</span><span><b>Scent:</b> Rose</span><span><b>Colour:</b> Yellow</span></div>
+        <p class="desc">Color: Yellow; Shape: Pillar; Packaging Type: Yes; Is It Handmade: Handmade</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00003.jpg" alt="Moulded Rose Fragrance Candle, 50 gm, Blended wax" />
+        <span class="badge-id">CAN-00003</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>Moulded Rose Fragrance Candle, 50 gm, Blended wax</h3>
+        <div class="specs"><span><b>Wax:</b> Blended</span><span><b>Scent:</b> Rose</span><span><b>Weight:</b> 50 g</span><span><b>Colour:</b> White</span></div>
+        <p class="desc">Scent Type: Scented; Fragrance: Oudh, Rose, Mahogany; Number of Wicks: 1; Color: White</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00054.jpg" alt="10 Pc Tea Light Candle - Height: 1.2 Cm, Diameter: 3.7 Cm | White Color, Perfect For Home Decoration And Birthdays" />
+        <span class="badge-id">CAN-00054</span>
+        <span class="badge-cat">Tealight</span>
+      </div>
+      <div class="card-body">
+        <h3>10 Pc Tea Light Candle - Height: 1.2 Cm, Diameter: 3.7 Cm | White Color, Perfect For Home Decoration And Birthdays</h3>
+        <div class="specs"><span><b>Type:</b> Tealight</span><span><b>Colour:</b> White</span></div>
+        <p class="desc">Curated tealight candle in a tealight format featuring white finish.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00435.jpg" alt="Glass Goblet Votive Beautiful Candle Holders Metal Pillar Candle" />
+        <span class="badge-id">CAN-00435</span>
+        <span class="badge-cat">Votive</span>
+      </div>
+      <div class="card-body">
+        <h3>Glass Goblet Votive Beautiful Candle Holders Metal Pillar Candle</h3>
+        <div class="specs"><span><b>Type:</b> Pillar</span></div>
+        <p class="desc">Curated votive candle in a pillar format designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+      </div>
+      <div class="page-footer">
+        <span>SCENT. SPARK. SERENITY.</span>
+        <span>@justbreath_____</span>
+      </div>
+    </section>
+    
+
+    <section class="page catalog-page">
+      <div class="page-header">
+        <span>JUST <em>breathe</em> &bull; Product Portfolio</span>
+        <span>Page 5</span>
+      </div>
+      <div class="grid">
+        
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00007.jpg" alt="Aroma Fish Brand Scented Square Shot Glass Candle - Lavender, 100 gm, Paraffin Wax" />
+        <span class="badge-id">CAN-00007</span>
+        <span class="badge-cat">Decorative</span>
+      </div>
+      <div class="card-body">
+        <h3>Aroma Fish Brand Scented Square Shot Glass Candle - Lavender, 100 gm, Paraffin Wax</h3>
+        <div class="specs"><span><b>Wax:</b> Paraffin</span><span><b>Scent:</b> Lavender</span><span><b>Weight:</b> 100 g</span><span><b>Colour:</b> Lavender</span></div>
+        <p class="desc">Wax Type: Paraffin Wax; Type: Decorative; Number of Wicks: 1; Material: Paraffin Wax</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00056.jpg" alt="Natural Soy Wax Scented Aromatherapy Candle Gift Set" />
+        <span class="badge-id">CAN-00056</span>
+        <span class="badge-cat">Gift Set</span>
+      </div>
+      <div class="card-body">
+        <h3>Natural Soy Wax Scented Aromatherapy Candle Gift Set</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span></div>
+        <p class="desc">Crafted with soy wax designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00053.jpg" alt="Perfumed Wax Stylish Standing Candle - Color: Yellow" />
+        <span class="badge-id">CAN-00053</span>
+        <span class="badge-cat">Other</span>
+      </div>
+      <div class="card-body">
+        <h3>Perfumed Wax Stylish Standing Candle - Color: Yellow</h3>
+        <div class="specs"><span><b>Colour:</b> Yellow</span></div>
+        <p class="desc">Curated other candle featuring yellow finish.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00005.jpg" alt="Floral Jar Candle Perfume Fragrance, Soy Wax, 500 gm" />
+        <span class="badge-id">CAN-00005</span>
+        <span class="badge-cat">Pillar</span>
+      </div>
+      <div class="card-body">
+        <h3>Floral Jar Candle Perfume Fragrance, Soy Wax, 500 gm</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Type:</b> Jar</span><span><b>Weight:</b> 500 g</span></div>
+        <p class="desc">Packaging Size: 1 kg; Type: Pillar; Gender Type: Unisex; Container Material: Aluminium</p>
+      </div>
+    </article>
+    
+      </div>
+      <div class="page-footer">
+        <span>SCENT. SPARK. SERENITY.</span>
+        <span>@justbreath_____</span>
+      </div>
+    </section>
+    
+
+    <section class="page catalog-page">
+      <div class="page-header">
+        <span>JUST <em>breathe</em> &bull; Product Portfolio</span>
+        <span>Page 6</span>
+      </div>
+      <div class="grid">
+        
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00004.jpg" alt="Moulded Colourful Reindeer Candle Rose Fragrance, 100 gm, Soy Wax" />
+        <span class="badge-id">CAN-00004</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>Moulded Colourful Reindeer Candle Rose Fragrance, 100 gm, Soy Wax</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Scent:</b> Rose</span><span><b>Weight:</b> 100 g</span></div>
+        <p class="desc">Number of Wicks: 1; Candle Type: Moulded; Wax Type: Soy Wax; Wax Weight: 100 gm</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00737.jpg" alt="Pointed and Taper Candles" />
+        <span class="badge-id">CAN-00737</span>
+        <span class="badge-cat">Taper</span>
+      </div>
+      <div class="card-body">
+        <h3>Pointed and Taper Candles</h3>
+        <div class="specs"><span><b>Type:</b> Taper</span></div>
+        <p class="desc">Curated taper candle in a taper format designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00030.jpg" alt="Saffron Shelf 6 Inch Terracotta Soy Wax Decorative Floral Candles, Handmade Flower Design Candles" />
+        <span class="badge-id">CAN-00030</span>
+        <span class="badge-cat">Decorative</span>
+      </div>
+      <div class="card-body">
+        <h3>Saffron Shelf 6 Inch Terracotta Soy Wax Decorative Floral Candles, Handmade Flower Design Candles</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Scent:</b> Vanilla</span><span><b>Weight:</b> 250 g</span></div>
+        <p class="desc">Wax Weight: 250 g; Product Type: Terracotta Soy Wax Candle; Scent Type: Scented; Fragrance: Vanilla; ; 78%</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00063.jpg" alt="Direct Factory 12-Piece Home Scented Candle Gift Set Premium Fragrance Candles for Household" />
+        <span class="badge-id">CAN-00063</span>
+        <span class="badge-cat">Gift Set</span>
+      </div>
+      <div class="card-body">
+        <h3>Direct Factory 12-Piece Home Scented Candle Gift Set Premium Fragrance Candles for Household</h3>
+        <div class="specs"><span>Handcrafted Candle Collection</span></div>
+        <p class="desc">Curated gift set candle designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+      </div>
+      <div class="page-footer">
+        <span>SCENT. SPARK. SERENITY.</span>
+        <span>@justbreath_____</span>
+      </div>
+    </section>
+    
+
+    <section class="page catalog-page">
+      <div class="page-header">
+        <span>JUST <em>breathe</em> &bull; Product Portfolio</span>
+        <span>Page 7</span>
+      </div>
+      <div class="grid">
+        
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00073.jpg" alt="Ready-to-Use Colored Pearl Candles - 160g" />
+        <span class="badge-id">CAN-00073</span>
+        <span class="badge-cat">Other</span>
+      </div>
+      <div class="card-body">
+        <h3>Ready-to-Use Colored Pearl Candles - 160g</h3>
+        <div class="specs"><span><b>Weight:</b> 160 g</span></div>
+        <p class="desc">Distributor, Wholesaler (Founded 2023, 1-4 employees, Europe delivery). Sustainable pearl candles with responsibly sourced ingredients</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00035.jpg" alt="Aroma Paraffin Wax Fish Brand Scented Pillar Candle - Peppermint, 3x3 Inch" />
+        <span class="badge-id">CAN-00035</span>
+        <span class="badge-cat">Pillar</span>
+      </div>
+      <div class="card-body">
+        <h3>Aroma Paraffin Wax Fish Brand Scented Pillar Candle - Peppermint, 3x3 Inch</h3>
+        <div class="specs"><span><b>Wax:</b> Paraffin</span><span><b>Type:</b> Pillar</span><span><b>Scent:</b> Peppermint</span><span><b>Burn:</b> 30 hrs</span><span><b>Colour:</b> White</span></div>
+        <p class="desc">Material: Paraffin Wax; Wax Type: Paraffin Wax; Burn Time: 30 hr; Color: White; ; 81%</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00006.jpg" alt="Soy Wax Scented Jar Candle" />
+        <span class="badge-id">CAN-00006</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>Soy Wax Scented Jar Candle</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Type:</b> Jar</span><span><b>Scent:</b> Vanilla, Lavender, Rose, Sandalwood, Jasmine, Cinnamon, Oud, Ocean</span><span><b>Weight:</b> 200 g</span><span><b>Colour:</b> Green</span></div>
+        <p class="desc">Wax Weight: 200 g; Fragrance: Cinnamon, Green Apple, Jasmine, Lavender, Lemon Grass, Ocean Breeze, Oud, Rose, Sandalwood, Vanilla; Packaging Size: 250 gm; Container Material: Glass</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00033.jpg" alt="Soya Wax Scented Candles For Aromatherapy" />
+        <span class="badge-id">CAN-00033</span>
+        <span class="badge-cat">Decorative</span>
+      </div>
+      <div class="card-body">
+        <h3>Soya Wax Scented Candles For Aromatherapy</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Weight:</b> 250 g</span></div>
+        <p class="desc">Material: Soy Wax; Type: Decorative; Fragrance: Yes; Weight: 250g; ; 75%</p>
+      </div>
+    </article>
+    
+      </div>
+      <div class="page-footer">
+        <span>SCENT. SPARK. SERENITY.</span>
+        <span>@justbreath_____</span>
+      </div>
+    </section>
+    
+
+    <section class="page catalog-page">
+      <div class="page-header">
+        <span>JUST <em>breathe</em> &bull; Product Portfolio</span>
+        <span>Page 8</span>
+      </div>
+      <div class="grid">
+        
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00094.jpg" alt="6 Pack Candles for Home Scented Aromatherapy Candle Gift Set for Women Soy Wax Long Lasting Amber Jar Candles Gift for Birthday Mother&#x27;s Thanksgiving Day Presen" />
+        <span class="badge-id">CAN-00094</span>
+        <span class="badge-cat">Gift Set</span>
+      </div>
+      <div class="card-body">
+        <h3>6 Pack Candles for Home Scented Aromatherapy Candle Gift Set for Women Soy Wax Long Lasting Amber Jar Candles Gift for Birthday Mother&#x27;s Thanksgiving Day Presen</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Type:</b> Jar</span><span><b>Scent:</b> Amber</span><span><b>Burn:</b> 150 hrs</span><span><b>Colour:</b> Amber</span></div>
+        <p class="desc">4.3 (4,489 ); 2K+ ; 6 Pack x 3.5 oz amber glass jars; 120-150 hours total burn time (20-25 hrs each); soy wax &amp; cotton wicks</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00036.jpg" alt="Multicolor Beeswax Golden Pillar Candle, 3x4 Inch" />
+        <span class="badge-id">CAN-00036</span>
+        <span class="badge-cat">Pillar</span>
+      </div>
+      <div class="card-body">
+        <h3>Multicolor Beeswax Golden Pillar Candle, 3x4 Inch</h3>
+        <div class="specs"><span><b>Wax:</b> Beeswax</span><span><b>Type:</b> Pillar</span></div>
+        <p class="desc">Length: 25 cm (10 in); Material: Bees Wax; Scent Type: Unscented; Scent: Unscented, Custom Scent; ; 91%</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00008.jpg" alt="Soy Wax Aromatic / Scented Candle - Ceramic, Double Wick, 225 Gms" />
+        <span class="badge-id">CAN-00008</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>Soy Wax Aromatic / Scented Candle - Ceramic, Double Wick, 225 Gms</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Type:</b> Container</span><span><b>Weight:</b> 225 g</span><span><b>Colour:</b> Pink</span></div>
+        <p class="desc">Color: Pink; Usage/Application: Decoration; Shape: Round; Brand: Doro</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00068.jpg" alt="Scented Candle - Bora Bora - 100% Plant-Based Travel Candles" />
+        <span class="badge-id">CAN-00068</span>
+        <span class="badge-cat">Decorative</span>
+      </div>
+      <div class="card-body">
+        <h3>Scented Candle - Bora Bora - 100% Plant-Based Travel Candles</h3>
+        <div class="specs"><span>Handcrafted Candle Collection</span></div>
+        <p class="desc">Manufacturer/Producer (Founded 1988, 10-19 employees, Worldwide delivery). Specializing in manufacturing and sale of scented candles, home fragrances, and decorative items</p>
+      </div>
+    </article>
+    
+      </div>
+      <div class="page-footer">
+        <span>SCENT. SPARK. SERENITY.</span>
+        <span>@justbreath_____</span>
+      </div>
+    </section>
+    
+
+    <section class="page catalog-page">
+      <div class="page-header">
+        <span>JUST <em>breathe</em> &bull; Product Portfolio</span>
+        <span>Page 9</span>
+      </div>
+      <div class="grid">
+        
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00096.jpg" alt="Soy Scented Candles Gift Set - 6 Pack Natural Soy Wax Long Lasting Candles" />
+        <span class="badge-id">CAN-00096</span>
+        <span class="badge-cat">Gift Set</span>
+      </div>
+      <div class="card-body">
+        <h3>Soy Scented Candles Gift Set - 6 Pack Natural Soy Wax Long Lasting Candles</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Scent:</b> Amber</span><span><b>Burn:</b> 300 hrs</span><span><b>Colour:</b> Amber</span></div>
+        <p class="desc">4.3 (813 ); 200+ ; 6 Pack x 7 oz (42 oz total); up to 300 hours burn time (45-50 hrs each); amber glass jars</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00103.jpg" alt="Doctor Pepper Candle - Smells Like the Real Soda - Soy Funny Candles Gift" />
+        <span class="badge-id">CAN-00103</span>
+        <span class="badge-cat">Other</span>
+      </div>
+      <div class="card-body">
+        <h3>Doctor Pepper Candle - Smells Like the Real Soda - Soy Funny Candles Gift</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Type:</b> Jar</span></div>
+        <p class="desc">4.5 (905 ); 5K+ ; 12 oz reusable soda-can style jar; Dr Pepper soda scent; soy wax</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00037.jpg" alt="Soy Wax Ribbed Pillar Candle, 1.2*6 Inch" />
+        <span class="badge-id">CAN-00037</span>
+        <span class="badge-cat">Pillar</span>
+      </div>
+      <div class="card-body">
+        <h3>Soy Wax Ribbed Pillar Candle, 1.2*6 Inch</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Type:</b> Pillar</span></div>
+        <p class="desc">Scent Type: Scented; Size (Dimension): 1.2*6 inch; Wax Type: Soy Wax; 86%</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00009.jpg" alt="Aromatic Glass Jar Candles" />
+        <span class="badge-id">CAN-00009</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>Aromatic Glass Jar Candles</h3>
+        <div class="specs"><span><b>Type:</b> Jar</span><span><b>Pack:</b> 72 pcs</span></div>
+        <p class="desc">Packaging Type: 72pcs; Color: All colour available; Usage: Decoration; Model Name/Number: ACJ6543</p>
+      </div>
+    </article>
+    
+      </div>
+      <div class="page-footer">
+        <span>SCENT. SPARK. SERENITY.</span>
+        <span>@justbreath_____</span>
+      </div>
+    </section>
+    
+
+    <section class="page catalog-page">
+      <div class="page-header">
+        <span>JUST <em>breathe</em> &bull; Product Portfolio</span>
+        <span>Page 10</span>
+      </div>
+      <div class="grid">
+        
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00075.jpg" alt="Candle &quot;Bull&quot; (C.F) - Candles" />
+        <span class="badge-id">CAN-00075</span>
+        <span class="badge-cat">Decorative</span>
+      </div>
+      <div class="card-body">
+        <h3>Candle &quot;Bull&quot; (C.F) - Candles</h3>
+        <div class="specs"><span>Handcrafted Candle Collection</span></div>
+        <p class="desc">Manufacturer/Producer (National delivery). Manufacturing and retail sale of decorative and mystical candles</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00100.jpg" alt="Scented Candles for Home, 6-Pack Soy Candle Gift Set, Up to 300 Hours" />
+        <span class="badge-id">CAN-00100</span>
+        <span class="badge-cat">Gift Set</span>
+      </div>
+      <div class="card-body">
+        <h3>Scented Candles for Home, 6-Pack Soy Candle Gift Set, Up to 300 Hours</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Burn:</b> 300 hrs</span></div>
+        <p class="desc">4.5 (2,155 ); 2K+ ; 6 Pack x 7 oz (42 oz total); up to 300 hours burn time; natural soy wax</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00117.jpg" alt="PRISHSTORE 2 Pcs Lotus Flower Multi Colour Candle Set | Pure Soyawax Eco Frendly Candle" />
+        <span class="badge-id">CAN-00117</span>
+        <span class="badge-cat">Other</span>
+      </div>
+      <div class="card-body">
+        <h3>PRISHSTORE 2 Pcs Lotus Flower Multi Colour Candle Set | Pure Soyawax Eco Frendly Candle</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Pack:</b> 2 pcs</span></div>
+        <p class="desc">Multicolor, Pack of 2; Pure soy wax eco-friendly lotus candles; MRP (62% off)</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00038.jpg" alt="White Scented Pillar Candles" />
+        <span class="badge-id">CAN-00038</span>
+        <span class="badge-cat">Pillar</span>
+      </div>
+      <div class="card-body">
+        <h3>White Scented Pillar Candles</h3>
+        <div class="specs"><span><b>Type:</b> Pillar</span><span><b>Colour:</b> White</span></div>
+        <p class="desc">Material: Wax; Length: 6 Inch; Shape: Circular; Usage/Application: All Purposes; ; 70%</p>
+      </div>
+    </article>
+    
+      </div>
+      <div class="page-footer">
+        <span>SCENT. SPARK. SERENITY.</span>
+        <span>@justbreath_____</span>
+      </div>
+    </section>
+    
+
+    <section class="page catalog-page">
+      <div class="page-header">
+        <span>JUST <em>breathe</em> &bull; Product Portfolio</span>
+        <span>Page 11</span>
+      </div>
+      <div class="grid">
+        
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00010.jpg" alt="Glass Soy Wax Fragrance Scented Jar Candles, 80 g" />
+        <span class="badge-id">CAN-00010</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>Glass Soy Wax Fragrance Scented Jar Candles, 80 g</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Type:</b> Jar</span><span><b>Scent:</b> Sandalwood</span><span><b>Weight:</b> 80 g</span><span><b>Burn:</b> 20 hrs</span></div>
+        <p class="desc">Number of Wicks: 1; Lid Type: Glass Lid; Burn Time: 10-20 hours; Fragrance: Sandalwood</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00089.jpg" alt="Bubble Cube Soy Wax Candle, Pack of 24, Multicolor Scented" />
+        <span class="badge-id">CAN-00089</span>
+        <span class="badge-cat">Decorative</span>
+      </div>
+      <div class="card-body">
+        <h3>Bubble Cube Soy Wax Candle, Pack of 24, Multicolor Scented</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Type:</b> Novelty</span><span><b>Burn:</b> 5 hrs</span><span><b>Pack:</b> 24 pcs</span></div>
+        <p class="desc">3.7 (5 ), Pack of 24, 4-5 hours burn</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00101.jpg" alt="Candles for Home Scented - Soy Candles Non Toxic, 6 Pack Candle Gift Set" />
+        <span class="badge-id">CAN-00101</span>
+        <span class="badge-cat">Gift Set</span>
+      </div>
+      <div class="card-body">
+        <h3>Candles for Home Scented - Soy Candles Non Toxic, 6 Pack Candle Gift Set</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Scent:</b> Vanilla, Lavender, Jasmine</span><span><b>Burn:</b> 300 hrs</span><span><b>Colour:</b> Lavender</span></div>
+        <p class="desc">4.4 (3,522 ); 1K+ ; 6 Pack x 7 oz (42 oz total); up to 300 hours burn time (50 hrs each); Lavender, Lemon, Vanilla, Coconut, Jasmine, Sage</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00039.jpg" alt="White 3 X 6 PILLAR CANDLE" />
+        <span class="badge-id">CAN-00039</span>
+        <span class="badge-cat">Pillar</span>
+      </div>
+      <div class="card-body">
+        <h3>White 3 X 6 PILLAR CANDLE</h3>
+        <div class="specs"><span><b>Type:</b> Pillar</span><span><b>Colour:</b> White</span></div>
+        <p class="desc">Brand: SPAVEDA; Length: 6 INCH; Shape: Circular; Usage/Application: Decoration; ; Rating: 4.6 (22)</p>
+      </div>
+    </article>
+    
+      </div>
+      <div class="page-footer">
+        <span>SCENT. SPARK. SERENITY.</span>
+        <span>@justbreath_____</span>
+      </div>
+    </section>
+    
+
+    <section class="page catalog-page">
+      <div class="page-header">
+        <span>JUST <em>breathe</em> &bull; Product Portfolio</span>
+        <span>Page 12</span>
+      </div>
+      <div class="grid">
+        
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00011.jpg" alt="Lavender 4 Inch Paraffin Wax Scented Candle, Aroma" />
+        <span class="badge-id">CAN-00011</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>Lavender 4 Inch Paraffin Wax Scented Candle, Aroma</h3>
+        <div class="specs"><span><b>Wax:</b> Paraffin</span><span><b>Scent:</b> Lavender</span><span><b>Colour:</b> Red</span></div>
+        <p class="desc">Color: Red; Packaging Type: Box; Is It Handmade: Handmade; Shape: Round</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00091.jpg" alt="Decorative Scented Candle Set, Aromatic Wax Candles for Home Décor, Elegant Design (Ocean Blue Gel Scented Candle)" />
+        <span class="badge-id">CAN-00091</span>
+        <span class="badge-cat">Decorative</span>
+      </div>
+      <div class="card-body">
+        <h3>Decorative Scented Candle Set, Aromatic Wax Candles for Home Décor, Elegant Design (Ocean Blue Gel Scented Candle)</h3>
+        <div class="specs"><span><b>Wax:</b> Gel</span><span><b>Scent:</b> Ocean</span><span><b>Colour:</b> Blue</span></div>
+        <p class="desc">Crafted with gel wax featuring Ocean aroma, blue finish.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00104.jpg" alt="6 Pack Scented Candles Gift Set, 42oz Soy Candles, Jar Candles for Home" />
+        <span class="badge-id">CAN-00104</span>
+        <span class="badge-cat">Gift Set</span>
+      </div>
+      <div class="card-body">
+        <h3>6 Pack Scented Candles Gift Set, 42oz Soy Candles, Jar Candles for Home</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Type:</b> Jar</span><span><b>Burn:</b> 300 hrs</span></div>
+        <p class="desc">4.4 (1,871 ); 300+ ; 6 Pack (42 oz total); up to 300 hour burn; soy wax</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00042.jpg" alt="Iris Mandarin Aromatic Pillar Candle - Paraffin Wax, Dripless Design | Smokeless Handcrafted Aroma, Floral And Citrusy Fragrance" />
+        <span class="badge-id">CAN-00042</span>
+        <span class="badge-cat">Pillar</span>
+      </div>
+      <div class="card-body">
+        <h3>Iris Mandarin Aromatic Pillar Candle - Paraffin Wax, Dripless Design | Smokeless Handcrafted Aroma, Floral And Citrusy Fragrance</h3>
+        <div class="specs"><span><b>Wax:</b> Paraffin</span><span><b>Type:</b> Pillar</span></div>
+        <p class="desc">Crafted with paraffin wax in a pillar format designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+      </div>
+      <div class="page-footer">
+        <span>SCENT. SPARK. SERENITY.</span>
+        <span>@justbreath_____</span>
+      </div>
+    </section>
+    
+
+    <section class="page catalog-page">
+      <div class="page-header">
+        <span>JUST <em>breathe</em> &bull; Product Portfolio</span>
+        <span>Page 13</span>
+      </div>
+      <div class="grid">
+        
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00012.jpg" alt="Soy Wax Dome Shape Lavender Scented Candle" />
+        <span class="badge-id">CAN-00012</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>Soy Wax Dome Shape Lavender Scented Candle</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Scent:</b> Lavender</span><span><b>Burn:</b> 6 hrs</span><span><b>Colour:</b> Lavender</span></div>
+        <p class="desc">Size: 2 x 4 inch; Shape: Cylindrical; Burn Time: 6 hours; Net Weight: 150 ml</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00098.jpg" alt="Chesapeake Bay Balance + Harmony Scented Candle Water Lily Pear Fragrance 50 Hours Burn Time Warm &amp; Decorative Soy Wax Blend" />
+        <span class="badge-id">CAN-00098</span>
+        <span class="badge-cat">Decorative</span>
+      </div>
+      <div class="card-body">
+        <h3>Chesapeake Bay Balance + Harmony Scented Candle Water Lily Pear Fragrance 50 Hours Burn Time Warm &amp; Decorative Soy Wax Blend</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Type:</b> Jar</span><span><b>Burn:</b> 50 hrs</span></div>
+        <p class="desc">4.5 (16,729 ); 1K+ ; Water Lily Pear fragrance; 50 hours burn time; soy wax blend frosted glass jar</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00105.jpg" alt="Scented Candles Gift Set, 6 Natural Soy Wax, Candles for Home, 3.5oz/can" />
+        <span class="badge-id">CAN-00105</span>
+        <span class="badge-cat">Gift Set</span>
+      </div>
+      <div class="card-body">
+        <h3>Scented Candles Gift Set, 6 Natural Soy Wax, Candles for Home, 3.5oz/can</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Burn:</b> 18 hrs</span></div>
+        <p class="desc">4.6 (15 ); 50+ ; 6 Pack x 3.5 oz tins; 15-18 hours burn time each; price unavailable for current delivery location</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00049.jpg" alt="Sunflower Pillar Scented Candle" />
+        <span class="badge-id">CAN-00049</span>
+        <span class="badge-cat">Pillar</span>
+      </div>
+      <div class="card-body">
+        <h3>Sunflower Pillar Scented Candle</h3>
+        <div class="specs"><span><b>Type:</b> Pillar</span></div>
+        <p class="desc">Curated pillar candle in a pillar format designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+      </div>
+      <div class="page-footer">
+        <span>SCENT. SPARK. SERENITY.</span>
+        <span>@justbreath_____</span>
+      </div>
+    </section>
+    
+
+    <section class="page catalog-page">
+      <div class="page-header">
+        <span>JUST <em>breathe</em> &bull; Product Portfolio</span>
+        <span>Page 14</span>
+      </div>
+      <div class="grid">
+        
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00025.jpg" alt="Soy Wax Scented Chai Biscuit Candle, 60g" />
+        <span class="badge-id">CAN-00025</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>Soy Wax Scented Chai Biscuit Candle, 60g</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Type:</b> Jar</span><span><b>Weight:</b> 60 g</span></div>
+        <p class="desc">Candle Type: Jar/Cup; Wax Weight: 60g; Weight/Size: 60g; Product Type: Jar Candle; ; 93% ; Rating: 4.4 (44)</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00106.jpg" alt="6 Pack Scented Candles Gift Set for Women, Soy Wax, 3.5 oz Each" />
+        <span class="badge-id">CAN-00106</span>
+        <span class="badge-cat">Gift Set</span>
+      </div>
+      <div class="card-body">
+        <h3>6 Pack Scented Candles Gift Set for Women, Soy Wax, 3.5 oz Each</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Scent:</b> Vanilla, Eucalyptus, Ocean</span></div>
+        <p class="desc">4.4 (1,388 ); 6 Pack x 3.5 oz (21 oz total) frosted glass jars; Eucalyptus Mint, Vanilla Coconut, Lemon Sage, Cherry Blossom, Cucumber &amp; Water, Ocean Breeze</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00403.jpg" alt="Private Label Candles" />
+        <span class="badge-id">CAN-00403</span>
+        <span class="badge-cat">Other</span>
+      </div>
+      <div class="card-body">
+        <h3>Private Label Candles</h3>
+        <div class="specs"><span>Handcrafted Candle Collection</span></div>
+        <p class="desc">Curated other candle designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00058.jpg" alt="Pillar candle decorative with butterfly embellishment scented candles home decor wax fragrances" />
+        <span class="badge-id">CAN-00058</span>
+        <span class="badge-cat">Pillar</span>
+      </div>
+      <div class="card-body">
+        <h3>Pillar candle decorative with butterfly embellishment scented candles home decor wax fragrances</h3>
+        <div class="specs"><span><b>Type:</b> Pillar</span></div>
+        <p class="desc">Curated pillar candle in a pillar format designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+      </div>
+      <div class="page-footer">
+        <span>SCENT. SPARK. SERENITY.</span>
+        <span>@justbreath_____</span>
+      </div>
+    </section>
+    
+
+    <section class="page catalog-page">
+      <div class="page-header">
+        <span>JUST <em>breathe</em> &bull; Product Portfolio</span>
+        <span>Page 15</span>
+      </div>
+      <div class="grid">
+        
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00026.jpg" alt="Jar Broomoon Seafoam Blossom Blush Serenity Shell Candle, Soy Wax, 15 gm" />
+        <span class="badge-id">CAN-00026</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>Jar Broomoon Seafoam Blossom Blush Serenity Shell Candle, Soy Wax, 15 gm</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Type:</b> Jar</span><span><b>Scent:</b> Vanilla, Lavender, Rose, Sandalwood, Jasmine</span><span><b>Weight:</b> 15 g</span><span><b>Colour:</b> Lavender</span></div>
+        <p class="desc">Fragrance: Rose, Sandalwood, Vanilla, Lavender, Lemon Grass, Jasmine; Container Material: Ceramic; Number of Wicks: 1; Occasion: Corporate Gifting, Wedding, Party, Gifting, Aromatherapy, Christmas, Diwali; ; 77...</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00409.jpg" alt="Soy Wax Flakes - Application: Industrial" />
+        <span class="badge-id">CAN-00409</span>
+        <span class="badge-cat">Other</span>
+      </div>
+      <div class="card-body">
+        <h3>Soy Wax Flakes - Application: Industrial</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span></div>
+        <p class="desc">Crafted with soy wax designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00062.jpg" alt="OEM pillar candle home hotel wedding scented candle smokeless romantic candle Essential Oil Aromatherapy" />
+        <span class="badge-id">CAN-00062</span>
+        <span class="badge-cat">Pillar</span>
+      </div>
+      <div class="card-body">
+        <h3>OEM pillar candle home hotel wedding scented candle smokeless romantic candle Essential Oil Aromatherapy</h3>
+        <div class="specs"><span><b>Type:</b> Pillar</span></div>
+        <p class="desc">Curated pillar candle in a pillar format designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00027.jpg" alt="Candle Jar Scented Candle, Soy Wax, 150 gm" />
+        <span class="badge-id">CAN-00027</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>Candle Jar Scented Candle, Soy Wax, 150 gm</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Type:</b> Jar</span><span><b>Scent:</b> Vanilla, Lavender, Rose, Sandalwood, Jasmine, Oud, Ocean</span><span><b>Weight:</b> 150 g</span><span><b>Colour:</b> Lavender</span></div>
+        <p class="desc">Fragrance: Vanilla, Rose, Sandalwood, Jasmine, Lavender, Lemon Grass, Ocean Breeze, Oud; Container Material: Tin; Number of Wicks: 1; Occasion: Party, Aromatherapy, Christmas, Corporate Gifting, Diwali, Gifting...</p>
+      </div>
+    </article>
+    
+      </div>
+      <div class="page-footer">
+        <span>SCENT. SPARK. SERENITY.</span>
+        <span>@justbreath_____</span>
+      </div>
+    </section>
+    
+
+    <section class="page catalog-page">
+      <div class="page-header">
+        <span>JUST <em>breathe</em> &bull; Product Portfolio</span>
+        <span>Page 16</span>
+      </div>
+      <div class="grid">
+        
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00410.jpg" alt="Soy Wax Chunks - Cas No: 68441-17-8" />
+        <span class="badge-id">CAN-00410</span>
+        <span class="badge-cat">Other</span>
+      </div>
+      <div class="card-body">
+        <h3>Soy Wax Chunks - Cas No: 68441-17-8</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span></div>
+        <p class="desc">Crafted with soy wax designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00092.jpg" alt="Flower Pillar Lavender Scented Candle | Soy Wax Mombatti for Home Dcor | Handmade Decorative Candles for Gift, Aromatherapy &amp; Festivals (Pack of 1, Purple)" />
+        <span class="badge-id">CAN-00092</span>
+        <span class="badge-cat">Pillar</span>
+      </div>
+      <div class="card-body">
+        <h3>Flower Pillar Lavender Scented Candle | Soy Wax Mombatti for Home Dcor | Handmade Decorative Candles for Gift, Aromatherapy &amp; Festivals (Pack of 1, Purple)</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Type:</b> Pillar</span><span><b>Scent:</b> Lavender</span><span><b>Pack:</b> 1 pcs</span><span><b>Colour:</b> Purple</span></div>
+        <p class="desc">Crafted with soy wax in a pillar format featuring Lavender aroma, pack of 1, purple finish.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00028.jpg" alt="80 g Asian Aura Couple Candle Scented Soy Wax Candle" />
+        <span class="badge-id">CAN-00028</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>80 g Asian Aura Couple Candle Scented Soy Wax Candle</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Type:</b> Container</span><span><b>Scent:</b> Rose</span><span><b>Weight:</b> 80 g</span></div>
+        <p class="desc">Product Type: Soy Wax Candle; Fragrance: Rose; Container Material: Soy Wax Candle; Number of Wicks: Single Wick; ; 61%</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00412.jpg" alt="Soya Wax Chunks - 100% Pure And Natural Soy Wax | Lower Melting Point 42-50â°c, Perfect For Container Candles, Tarts, And Melts" />
+        <span class="badge-id">CAN-00412</span>
+        <span class="badge-cat">Other</span>
+      </div>
+      <div class="card-body">
+        <h3>Soya Wax Chunks - 100% Pure And Natural Soy Wax | Lower Melting Point 42-50â°c, Perfect For Container Candles, Tarts, And Melts</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Type:</b> Container</span></div>
+        <p class="desc">Crafted with soy wax in a container format designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+      </div>
+      <div class="page-footer">
+        <span>SCENT. SPARK. SERENITY.</span>
+        <span>@justbreath_____</span>
+      </div>
+    </section>
+    
+
+    <section class="page catalog-page">
+      <div class="page-header">
+        <span>JUST <em>breathe</em> &bull; Product Portfolio</span>
+        <span>Page 17</span>
+      </div>
+      <div class="grid">
+        
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00029.jpg" alt="50gm Purple Piyoni Flower Soy Wax Candle, Scented" />
+        <span class="badge-id">CAN-00029</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>50gm Purple Piyoni Flower Soy Wax Candle, Scented</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Scent:</b> Rose</span><span><b>Weight:</b> 50 g</span><span><b>Burn:</b> 4 hrs</span><span><b>Colour:</b> Purple</span></div>
+        <p class="desc">Fragrance: Rose; Number of Wicks: Single Wick; Burn Time: Up to 4 hrs; Wick Type: Cotton Wick; 85%</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00413.jpg" alt="Soy Wax Chunks - 1 Kg Natural White Wax For Candle Making | Premium Quality, Eco-friendly, Versatile Usage" />
+        <span class="badge-id">CAN-00413</span>
+        <span class="badge-cat">Other</span>
+      </div>
+      <div class="card-body">
+        <h3>Soy Wax Chunks - 1 Kg Natural White Wax For Candle Making | Premium Quality, Eco-friendly, Versatile Usage</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Weight:</b> 1000 g</span><span><b>Colour:</b> White</span></div>
+        <p class="desc">Crafted with soy wax featuring 1000g net weight, white finish.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00031.jpg" alt="70gm Soy Wax Rose Candle" />
+        <span class="badge-id">CAN-00031</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>70gm Soy Wax Rose Candle</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Scent:</b> Rose</span><span><b>Weight:</b> 70 g</span><span><b>Burn:</b> 4 hrs</span></div>
+        <p class="desc">Product Type: Soy Wax Candle; Number of Wicks: Single Wick; Burn Time: Up to 4 hrs; Occasion: Diwali / Festive, Aromatherapy, Daily Use, Party Favor, Wedding; 100%</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00481.jpg" alt="Luxury multi-color puff creative gift soy wax 3D scented bubble cube candle" />
+        <span class="badge-id">CAN-00481</span>
+        <span class="badge-cat">Decorative</span>
+      </div>
+      <div class="card-body">
+        <h3>Luxury multi-color puff creative gift soy wax 3D scented bubble cube candle</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Type:</b> Novelty</span></div>
+        <p class="desc">Crafted with soy wax in a novelty format designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+      </div>
+      <div class="page-footer">
+        <span>SCENT. SPARK. SERENITY.</span>
+        <span>@justbreath_____</span>
+      </div>
+    </section>
+    
+
+    <section class="page catalog-page">
+      <div class="page-header">
+        <span>JUST <em>breathe</em> &bull; Product Portfolio</span>
+        <span>Page 18</span>
+      </div>
+      <div class="grid">
+        
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00414.jpg" alt="Soy Wax Chunks - Grade: Industrial Grade" />
+        <span class="badge-id">CAN-00414</span>
+        <span class="badge-cat">Other</span>
+      </div>
+      <div class="card-body">
+        <h3>Soy Wax Chunks - Grade: Industrial Grade</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span></div>
+        <p class="desc">Crafted with soy wax designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00032.jpg" alt="120 g Soya Wax Wing Angel Scene Candle, Scented" />
+        <span class="badge-id">CAN-00032</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>120 g Soya Wax Wing Angel Scene Candle, Scented</h3>
+        <div class="specs"><span><b>Type:</b> Container</span><span><b>Scent:</b> Lavender</span><span><b>Weight:</b> 120 g</span><span><b>Colour:</b> Lavender</span></div>
+        <p class="desc">Fragrance: Lavender; Container Material: Wood; Number of Wicks: Single Wick; Wick Type: Cotton Wick; Rating: 5 (3)</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00528.jpg" alt="7-piece Christmas Candle Set – decorative Christmas candles as gift items &amp; Christmas decoration" />
+        <span class="badge-id">CAN-00528</span>
+        <span class="badge-cat">Decorative</span>
+      </div>
+      <div class="card-body">
+        <h3>7-piece Christmas Candle Set – decorative Christmas candles as gift items &amp; Christmas decoration</h3>
+        <div class="specs"><span>Handcrafted Candle Collection</span></div>
+        <p class="desc">Curated decorative candle designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00415.jpg" alt="Soya Wax (Candel G) - Application: Cosmetic" />
+        <span class="badge-id">CAN-00415</span>
+        <span class="badge-cat">Other</span>
+      </div>
+      <div class="card-body">
+        <h3>Soya Wax (Candel G) - Application: Cosmetic</h3>
+        <div class="specs"><span>Handcrafted Candle Collection</span></div>
+        <p class="desc">Curated other candle designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+      </div>
+      <div class="page-footer">
+        <span>SCENT. SPARK. SERENITY.</span>
+        <span>@justbreath_____</span>
+      </div>
+    </section>
+    
+
+    <section class="page catalog-page">
+      <div class="page-header">
+        <span>JUST <em>breathe</em> &bull; Product Portfolio</span>
+        <span>Page 19</span>
+      </div>
+      <div class="grid">
+        
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00034.jpg" alt="Apple Cinnamon Soya Wax Star Aroma Candles" />
+        <span class="badge-id">CAN-00034</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>Apple Cinnamon Soya Wax Star Aroma Candles</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Scent:</b> Cinnamon</span><span><b>Burn:</b> 5 hrs</span></div>
+        <p class="desc">Product Type: Figurine; Wax Type: Soy Wax; Number of Wicks: 1; Burn Time: Up to 5 Hours; Verified Exporter; 90%</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00529.jpg" alt="Christmas Decoration in a 7-Piece Set – Decorative Christmas Motifs for Festive Table and Room Decoration" />
+        <span class="badge-id">CAN-00529</span>
+        <span class="badge-cat">Decorative</span>
+      </div>
+      <div class="card-body">
+        <h3>Christmas Decoration in a 7-Piece Set – Decorative Christmas Motifs for Festive Table and Room Decoration</h3>
+        <div class="specs"><span>Handcrafted Candle Collection</span></div>
+        <p class="desc">Curated decorative candle designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00416.jpg" alt="Soy Wax Flakes For Making Candle And Cosmetic Formulation - Color: White" />
+        <span class="badge-id">CAN-00416</span>
+        <span class="badge-cat">Other</span>
+      </div>
+      <div class="card-body">
+        <h3>Soy Wax Flakes For Making Candle And Cosmetic Formulation - Color: White</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Colour:</b> White</span></div>
+        <p class="desc">Crafted with soy wax featuring white finish.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00040.jpg" alt="Scented Candles - Burning Time: Up To 40 Hours Hours" />
+        <span class="badge-id">CAN-00040</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>Scented Candles - Burning Time: Up To 40 Hours Hours</h3>
+        <div class="specs"><span><b>Weight:</b> 100 g</span><span><b>Burn:</b> 40 hrs</span><span><b>Colour:</b> Pink</span></div>
+        <p class="desc">Size: 100 gm; Color: Pink; Burning Time: Up to 40 hours Hours; Trusted Seller</p>
+      </div>
+    </article>
+    
+      </div>
+      <div class="page-footer">
+        <span>SCENT. SPARK. SERENITY.</span>
+        <span>@justbreath_____</span>
+      </div>
+    </section>
+    
+
+    <section class="page catalog-page">
+      <div class="page-header">
+        <span>JUST <em>breathe</em> &bull; Product Portfolio</span>
+        <span>Page 20</span>
+      </div>
+      <div class="grid">
+        
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00531.jpg" alt="Personalized wedding gift – decorative wedding bowl with names &amp; wedding date" />
+        <span class="badge-id">CAN-00531</span>
+        <span class="badge-cat">Decorative</span>
+      </div>
+      <div class="card-body">
+        <h3>Personalized wedding gift – decorative wedding bowl with names &amp; wedding date</h3>
+        <div class="specs"><span>Handcrafted Candle Collection</span></div>
+        <p class="desc">Curated decorative candle designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00418.jpg" alt="Soy Wax Candles - Burning Time: 2hrs Average" />
+        <span class="badge-id">CAN-00418</span>
+        <span class="badge-cat">Other</span>
+      </div>
+      <div class="card-body">
+        <h3>Soy Wax Candles - Burning Time: 2hrs Average</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Burn:</b> 2 hrs</span></div>
+        <p class="desc">Crafted with soy wax featuring up to 2 hours burn time.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00041.jpg" alt="Jar Scented Candles - Handmade Wax, Elegant Plain Style, Therapeutic Aroma | Reusable Jar, Eco-friendly Home Decoration" />
+        <span class="badge-id">CAN-00041</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>Jar Scented Candles - Handmade Wax, Elegant Plain Style, Therapeutic Aroma | Reusable Jar, Eco-friendly Home Decoration</h3>
+        <div class="specs"><span><b>Type:</b> Jar</span></div>
+        <p class="desc">Handmade: Yes; Finishing: Coated; Style: Plain; Trusted Seller</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00775.jpg" alt="Handcrafted decorative candles made from pure beeswax, lovingly rolled in fragrant dried St. John&#x27;s wort flowers." />
+        <span class="badge-id">CAN-00775</span>
+        <span class="badge-cat">Decorative</span>
+      </div>
+      <div class="card-body">
+        <h3>Handcrafted decorative candles made from pure beeswax, lovingly rolled in fragrant dried St. John&#x27;s wort flowers.</h3>
+        <div class="specs"><span><b>Wax:</b> Beeswax</span></div>
+        <p class="desc">Crafted with beeswax wax designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+      </div>
+      <div class="page-footer">
+        <span>SCENT. SPARK. SERENITY.</span>
+        <span>@justbreath_____</span>
+      </div>
+    </section>
+    
+
+    <section class="page catalog-page">
+      <div class="page-header">
+        <span>JUST <em>breathe</em> &bull; Product Portfolio</span>
+        <span>Page 21</span>
+      </div>
+      <div class="grid">
+        
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00422.jpg" alt="Soy Wax Candle Set - Application: Household" />
+        <span class="badge-id">CAN-00422</span>
+        <span class="badge-cat">Other</span>
+      </div>
+      <div class="card-body">
+        <h3>Soy Wax Candle Set - Application: Household</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span></div>
+        <p class="desc">Crafted with soy wax designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00043.jpg" alt="Blue Seashore Aroma Candle" />
+        <span class="badge-id">CAN-00043</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>Blue Seashore Aroma Candle</h3>
+        <div class="specs"><span><b>Colour:</b> Blue</span></div>
+        <p class="desc">Curated scented candle featuring blue finish.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-01326.jpg" alt="Decorative Crystal Diyas - Color: Multicolor" />
+        <span class="badge-id">CAN-01326</span>
+        <span class="badge-cat">Decorative</span>
+      </div>
+      <div class="card-body">
+        <h3>Decorative Crystal Diyas - Color: Multicolor</h3>
+        <div class="specs"><span>Handcrafted Candle Collection</span></div>
+        <p class="desc">Curated decorative candle designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00423.jpg" alt="Soy Wax - Industrial/cosmetic Grade | Opaque Off-white To Pale Yellow Flakes, 45-55â°c Melting Point, Natural Renewable &amp; Biodegradable" />
+        <span class="badge-id">CAN-00423</span>
+        <span class="badge-cat">Other</span>
+      </div>
+      <div class="card-body">
+        <h3>Soy Wax - Industrial/cosmetic Grade | Opaque Off-white To Pale Yellow Flakes, 45-55â°c Melting Point, Natural Renewable &amp; Biodegradable</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Colour:</b> White</span></div>
+        <p class="desc">Crafted with soy wax featuring white finish.</p>
+      </div>
+    </article>
+    
+      </div>
+      <div class="page-footer">
+        <span>SCENT. SPARK. SERENITY.</span>
+        <span>@justbreath_____</span>
+      </div>
+    </section>
+    
+
+    <section class="page catalog-page">
+      <div class="page-header">
+        <span>JUST <em>breathe</em> &bull; Product Portfolio</span>
+        <span>Page 22</span>
+      </div>
+      <div class="grid">
+        
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00044.jpg" alt="Aroma Candle - Premium Quality Wax, Available In Various Sizes And Aromas | Perfect For Indoor And Outdoor Events, Handcrafted By Artisans" />
+        <span class="badge-id">CAN-00044</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>Aroma Candle - Premium Quality Wax, Available In Various Sizes And Aromas | Perfect For Indoor And Outdoor Events, Handcrafted By Artisans</h3>
+        <div class="specs"><span>Handcrafted Candle Collection</span></div>
+        <p class="desc">Curated scented candle designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-01330.jpg" alt="Decorative Candles - Soy Wax, 5 Inch, Multicolour | Fragrant, Cotton Wick, Perfect For Birthdays And Special Occasions" />
+        <span class="badge-id">CAN-01330</span>
+        <span class="badge-cat">Decorative</span>
+      </div>
+      <div class="card-body">
+        <h3>Decorative Candles - Soy Wax, 5 Inch, Multicolour | Fragrant, Cotton Wick, Perfect For Birthdays And Special Occasions</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span></div>
+        <p class="desc">Crafted with soy wax designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00427.jpg" alt="Soy Wax Jar Candle" />
+        <span class="badge-id">CAN-00427</span>
+        <span class="badge-cat">Other</span>
+      </div>
+      <div class="card-body">
+        <h3>Soy Wax Jar Candle</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Type:</b> Jar</span></div>
+        <p class="desc">Crafted with soy wax in a jar format designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00045.jpg" alt="Coffee Scented Soy Wax Jar Candle - Handmade Glass Container, 200g Wax, 15-20 Hours Burn Time | White Brown, Round, Easy To Use" />
+        <span class="badge-id">CAN-00045</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>Coffee Scented Soy Wax Jar Candle - Handmade Glass Container, 200g Wax, 15-20 Hours Burn Time | White Brown, Round, Easy To Use</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Type:</b> Jar</span><span><b>Scent:</b> Coffee</span><span><b>Weight:</b> 200 g</span><span><b>Burn:</b> 20 hrs</span><span><b>Colour:</b> White</span></div>
+        <p class="desc">Crafted with soy wax in a jar format featuring Coffee aroma, 200g net weight, up to 20 hours burn time, white finish.</p>
+      </div>
+    </article>
+    
+      </div>
+      <div class="page-footer">
+        <span>SCENT. SPARK. SERENITY.</span>
+        <span>@justbreath_____</span>
+      </div>
+    </section>
+    
+
+    <section class="page catalog-page">
+      <div class="page-header">
+        <span>JUST <em>breathe</em> &bull; Product Portfolio</span>
+        <span>Page 23</span>
+      </div>
+      <div class="grid">
+        
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-01338.jpg" alt="Scented Aroma Candles - Wax, Various Sizes And Weights, Multiple Colors | Relaxing Ambiance, Decorative Appeal, Gift-worthy Fragrance" />
+        <span class="badge-id">CAN-01338</span>
+        <span class="badge-cat">Decorative</span>
+      </div>
+      <div class="card-body">
+        <h3>Scented Aroma Candles - Wax, Various Sizes And Weights, Multiple Colors | Relaxing Ambiance, Decorative Appeal, Gift-worthy Fragrance</h3>
+        <div class="specs"><span>Handcrafted Candle Collection</span></div>
+        <p class="desc">Curated decorative candle designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00431.jpg" alt="100% Natural Soy Wax For Candle Making Soybean Wax Candle" />
+        <span class="badge-id">CAN-00431</span>
+        <span class="badge-cat">Other</span>
+      </div>
+      <div class="card-body">
+        <h3>100% Natural Soy Wax For Candle Making Soybean Wax Candle</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span></div>
+        <p class="desc">Crafted with soy wax designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00046.jpg" alt="4x55gm Aroma Paraffin Wax Candles - Color: Various Available" />
+        <span class="badge-id">CAN-00046</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>4x55gm Aroma Paraffin Wax Candles - Color: Various Available</h3>
+        <div class="specs"><span><b>Wax:</b> Paraffin</span><span><b>Weight:</b> 55 g</span></div>
+        <p class="desc">Crafted with paraffin wax featuring 55g net weight.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-01340.jpg" alt="Scented Candles - Wax And Led | Elegant Design, Aromatic Fragrance, Decorative Appeal, Long-lasting Scent, Mood Enhancer, Moisture-proof Packaging" />
+        <span class="badge-id">CAN-01340</span>
+        <span class="badge-cat">Decorative</span>
+      </div>
+      <div class="card-body">
+        <h3>Scented Candles - Wax And Led | Elegant Design, Aromatic Fragrance, Decorative Appeal, Long-lasting Scent, Mood Enhancer, Moisture-proof Packaging</h3>
+        <div class="specs"><span>Handcrafted Candle Collection</span></div>
+        <p class="desc">Curated decorative candle designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+      </div>
+      <div class="page-footer">
+        <span>SCENT. SPARK. SERENITY.</span>
+        <span>@justbreath_____</span>
+      </div>
+    </section>
+    
+
+    <section class="page catalog-page">
+      <div class="page-header">
+        <span>JUST <em>breathe</em> &bull; Product Portfolio</span>
+        <span>Page 24</span>
+      </div>
+      <div class="grid">
+        
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00432.jpg" alt="Soywax Candles" />
+        <span class="badge-id">CAN-00432</span>
+        <span class="badge-cat">Other</span>
+      </div>
+      <div class="card-body">
+        <h3>Soywax Candles</h3>
+        <div class="specs"><span>Handcrafted Candle Collection</span></div>
+        <p class="desc">Curated other candle designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00047.jpg" alt="Wooden Cactus Scented Candle - Wood &amp; Soy Wax, 7x6 Cm, Green With Brown Pot | Hand-poured, Smoke-free, Drip-free, Customizable Logo" />
+        <span class="badge-id">CAN-00047</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>Wooden Cactus Scented Candle - Wood &amp; Soy Wax, 7x6 Cm, Green With Brown Pot | Hand-poured, Smoke-free, Drip-free, Customizable Logo</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Colour:</b> Green</span></div>
+        <p class="desc">Crafted with soy wax featuring green finish.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-01341.jpg" alt="Decorative Scented Highly Fragrance Candles - Graceful Designs, Various Colors And Sizes, Pleasant Home Fragrance" />
+        <span class="badge-id">CAN-01341</span>
+        <span class="badge-cat">Decorative</span>
+      </div>
+      <div class="card-body">
+        <h3>Decorative Scented Highly Fragrance Candles - Graceful Designs, Various Colors And Sizes, Pleasant Home Fragrance</h3>
+        <div class="specs"><span>Handcrafted Candle Collection</span></div>
+        <p class="desc">Curated decorative candle designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00443.jpg" alt="Bowl Shape Christmas Candle" />
+        <span class="badge-id">CAN-00443</span>
+        <span class="badge-cat">Other</span>
+      </div>
+      <div class="card-body">
+        <h3>Bowl Shape Christmas Candle</h3>
+        <div class="specs"><span>Handcrafted Candle Collection</span></div>
+        <p class="desc">Curated other candle designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+      </div>
+      <div class="page-footer">
+        <span>SCENT. SPARK. SERENITY.</span>
+        <span>@justbreath_____</span>
+      </div>
+    </section>
+    
+
+    <section class="page catalog-page">
+      <div class="page-header">
+        <span>JUST <em>breathe</em> &bull; Product Portfolio</span>
+        <span>Page 25</span>
+      </div>
+      <div class="grid">
+        
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00048.jpg" alt="Square Cup Scented Candles - Wax, 211g, 12 Hours Burn Time | Anti-odour Scented" />
+        <span class="badge-id">CAN-00048</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>Square Cup Scented Candles - Wax, 211g, 12 Hours Burn Time | Anti-odour Scented</h3>
+        <div class="specs"><span><b>Weight:</b> 211 g</span><span><b>Burn:</b> 12 hrs</span></div>
+        <p class="desc">Curated scented candle featuring 211g net weight, up to 12 hours burn time.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-01347.jpg" alt="Set Of 12 Led Crystal-effect Flameless Smokeless Decorative Candles - Application: As Per Product Requirement" />
+        <span class="badge-id">CAN-01347</span>
+        <span class="badge-cat">Decorative</span>
+      </div>
+      <div class="card-body">
+        <h3>Set Of 12 Led Crystal-effect Flameless Smokeless Decorative Candles - Application: As Per Product Requirement</h3>
+        <div class="specs"><span><b>Pack:</b> 12 pcs</span></div>
+        <p class="desc">Curated decorative candle featuring pack of 12.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00050.jpg" alt="Moon Face Scented Candle - Burning Time: 15-20 Hours Hours" />
+        <span class="badge-id">CAN-00050</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>Moon Face Scented Candle - Burning Time: 15-20 Hours Hours</h3>
+        <div class="specs"><span><b>Burn:</b> 20 hrs</span></div>
+        <p class="desc">Curated scented candle featuring up to 20 hours burn time.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-01348.jpg" alt="Hammered Copper Candle Jar - Premium Decorative Metal Jar For Candles - Shape: Cylinder" />
+        <span class="badge-id">CAN-01348</span>
+        <span class="badge-cat">Decorative</span>
+      </div>
+      <div class="card-body">
+        <h3>Hammered Copper Candle Jar - Premium Decorative Metal Jar For Candles - Shape: Cylinder</h3>
+        <div class="specs"><span><b>Type:</b> Jar</span></div>
+        <p class="desc">Curated decorative candle in a jar format designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+      </div>
+      <div class="page-footer">
+        <span>SCENT. SPARK. SERENITY.</span>
+        <span>@justbreath_____</span>
+      </div>
+    </section>
+    
+
+    <section class="page catalog-page">
+      <div class="page-header">
+        <span>JUST <em>breathe</em> &bull; Product Portfolio</span>
+        <span>Page 26</span>
+      </div>
+      <div class="grid">
+        
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00052.jpg" alt="Scented Soy Candles - Paraffin Wax, Handmade Craftsmanship | Ivory White, All-natural Aromas" />
+        <span class="badge-id">CAN-00052</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>Scented Soy Candles - Paraffin Wax, Handmade Craftsmanship | Ivory White, All-natural Aromas</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Colour:</b> White</span></div>
+        <p class="desc">Crafted with soy wax featuring white finish.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-01349.jpg" alt="Heart Shape Decorative Candle" />
+        <span class="badge-id">CAN-01349</span>
+        <span class="badge-cat">Decorative</span>
+      </div>
+      <div class="card-body">
+        <h3>Heart Shape Decorative Candle</h3>
+        <div class="specs"><span>Handcrafted Candle Collection</span></div>
+        <p class="desc">Curated decorative candle designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00458.jpg" alt="Tea Candle Light" />
+        <span class="badge-id">CAN-00458</span>
+        <span class="badge-cat">Other</span>
+      </div>
+      <div class="card-body">
+        <h3>Tea Candle Light</h3>
+        <div class="specs"><span>Handcrafted Candle Collection</span></div>
+        <p class="desc">Curated other candle designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00057.jpg" alt="Candle travel tins Unisex scented candle black glass cup candle soy wax gift party favor atmosphere candle" />
+        <span class="badge-id">CAN-00057</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>Candle travel tins Unisex scented candle black glass cup candle soy wax gift party favor atmosphere candle</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Colour:</b> Black</span></div>
+        <p class="desc">Crafted with soy wax featuring black finish.</p>
+      </div>
+    </article>
+    
+      </div>
+      <div class="page-footer">
+        <span>SCENT. SPARK. SERENITY.</span>
+        <span>@justbreath_____</span>
+      </div>
+    </section>
+    
+
+    <section class="page catalog-page">
+      <div class="page-header">
+        <span>JUST <em>breathe</em> &bull; Product Portfolio</span>
+        <span>Page 27</span>
+      </div>
+      <div class="grid">
+        
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-01355.jpg" alt="Outdoor Decorative Solar Powered Candle" />
+        <span class="badge-id">CAN-01355</span>
+        <span class="badge-cat">Decorative</span>
+      </div>
+      <div class="card-body">
+        <h3>Outdoor Decorative Solar Powered Candle</h3>
+        <div class="specs"><span>Handcrafted Candle Collection</span></div>
+        <p class="desc">Curated decorative candle designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00465.jpg" alt="Lotus Flower Shape Candle - Iron &amp; Glass, 5x5x5 Inch, Golden Color | Elegant Decoration For Home Ambiente" />
+        <span class="badge-id">CAN-00465</span>
+        <span class="badge-cat">Other</span>
+      </div>
+      <div class="card-body">
+        <h3>Lotus Flower Shape Candle - Iron &amp; Glass, 5x5x5 Inch, Golden Color | Elegant Decoration For Home Ambiente</h3>
+        <div class="specs"><span>Handcrafted Candle Collection</span></div>
+        <p class="desc">Curated other candle designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00059.jpg" alt="Scented candle gift sets Creative home smokeless soy wax scented candle with hand gift Christmas" />
+        <span class="badge-id">CAN-00059</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>Scented candle gift sets Creative home smokeless soy wax scented candle with hand gift Christmas</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span></div>
+        <p class="desc">Crafted with soy wax designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-01356.jpg" alt="Modak Decorative Candle" />
+        <span class="badge-id">CAN-01356</span>
+        <span class="badge-cat">Decorative</span>
+      </div>
+      <div class="card-body">
+        <h3>Modak Decorative Candle</h3>
+        <div class="specs"><span>Handcrafted Candle Collection</span></div>
+        <p class="desc">Curated decorative candle designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+      </div>
+      <div class="page-footer">
+        <span>SCENT. SPARK. SERENITY.</span>
+        <span>@justbreath_____</span>
+      </div>
+    </section>
+    
+
+    <section class="page catalog-page">
+      <div class="page-header">
+        <span>JUST <em>breathe</em> &bull; Product Portfolio</span>
+        <span>Page 28</span>
+      </div>
+      <div class="grid">
+        
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00467.jpg" alt="Candle Wax - Color: White" />
+        <span class="badge-id">CAN-00467</span>
+        <span class="badge-cat">Other</span>
+      </div>
+      <div class="card-body">
+        <h3>Candle Wax - Color: White</h3>
+        <div class="specs"><span><b>Colour:</b> White</span></div>
+        <p class="desc">Curated other candle featuring white finish.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00060.jpg" alt="Scented candles soy wax Scented candles Essential Oil Scented Candles home smokeless Scented Candle" />
+        <span class="badge-id">CAN-00060</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>Scented candles soy wax Scented candles Essential Oil Scented Candles home smokeless Scented Candle</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span></div>
+        <p class="desc">Standard Supplier &amp; Verified Manufacturer</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-01357.jpg" alt="Decorative Candles - Premium Quality Wax , Elegant Aesthetic Design For Sophisticated Dã©cor" />
+        <span class="badge-id">CAN-01357</span>
+        <span class="badge-cat">Decorative</span>
+      </div>
+      <div class="card-body">
+        <h3>Decorative Candles - Premium Quality Wax , Elegant Aesthetic Design For Sophisticated Dã©cor</h3>
+        <div class="specs"><span>Handcrafted Candle Collection</span></div>
+        <p class="desc">Curated decorative candle designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00470.jpg" alt="Silver 100 Tealights Candles" />
+        <span class="badge-id">CAN-00470</span>
+        <span class="badge-cat">Other</span>
+      </div>
+      <div class="card-body">
+        <h3>Silver 100 Tealights Candles</h3>
+        <div class="specs"><span><b>Colour:</b> Silver</span></div>
+        <p class="desc">Curated other candle featuring silver finish.</p>
+      </div>
+    </article>
+    
+      </div>
+      <div class="page-footer">
+        <span>SCENT. SPARK. SERENITY.</span>
+        <span>@justbreath_____</span>
+      </div>
+    </section>
+    
+
+    <section class="page catalog-page">
+      <div class="page-header">
+        <span>JUST <em>breathe</em> &bull; Product Portfolio</span>
+        <span>Page 29</span>
+      </div>
+      <div class="grid">
+        
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00061.jpg" alt="Hot Soy Wax Aromatherapy Candle Holiday Fragrance Gift Style Set of 4 Pieces Scented Candles" />
+        <span class="badge-id">CAN-00061</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>Hot Soy Wax Aromatherapy Candle Holiday Fragrance Gift Style Set of 4 Pieces Scented Candles</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Pack:</b> 4 pcs</span></div>
+        <p class="desc">Crafted with soy wax featuring pack of 4.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-01362.jpg" alt="Diwali Decorative Candles - Handmade, Various Sizes - Elegant White Finish For Charming Home Decoration" />
+        <span class="badge-id">CAN-01362</span>
+        <span class="badge-cat">Decorative</span>
+      </div>
+      <div class="card-body">
+        <h3>Diwali Decorative Candles - Handmade, Various Sizes - Elegant White Finish For Charming Home Decoration</h3>
+        <div class="specs"><span><b>Colour:</b> White</span></div>
+        <p class="desc">Curated decorative candle featuring white finish.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00482.jpg" alt="Eco Friendly FSC Certified Kraft Paper Candle Labels Custom Manufacturer for Organic Soy Wax Tins with" />
+        <span class="badge-id">CAN-00482</span>
+        <span class="badge-cat">Other</span>
+      </div>
+      <div class="card-body">
+        <h3>Eco Friendly FSC Certified Kraft Paper Candle Labels Custom Manufacturer for Organic Soy Wax Tins with</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span></div>
+        <p class="desc">Crafted with soy wax designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00064.jpg" alt="Wholesale Gift Handmade Candle Custom Fragrance Tin Can Crystal Glass Soy Wax Scented Candles With Box" />
+        <span class="badge-id">CAN-00064</span>
+        <span class="badge-cat">Scented</span>
+      </div>
+      <div class="card-body">
+        <h3>Wholesale Gift Handmade Candle Custom Fragrance Tin Can Crystal Glass Soy Wax Scented Candles With Box</h3>
+        <div class="specs"><span><b>Wax:</b> Soy</span><span><b>Type:</b> Tin</span></div>
+        <p class="desc">Crafted with soy wax in a tin format designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+      </div>
+      <div class="page-footer">
+        <span>SCENT. SPARK. SERENITY.</span>
+        <span>@justbreath_____</span>
+      </div>
+    </section>
+    
+
+    <section class="page catalog-page">
+      <div class="page-header">
+        <span>JUST <em>breathe</em> &bull; Product Portfolio</span>
+        <span>Page 30</span>
+      </div>
+      <div class="grid">
+        
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-01364.jpg" alt="Decorative Candles - Paraffin Wax, Handmade Multicolour Design | Unique Handmade Craftsmanship And Vibrant Aesthetic" />
+        <span class="badge-id">CAN-01364</span>
+        <span class="badge-cat">Decorative</span>
+      </div>
+      <div class="card-body">
+        <h3>Decorative Candles - Paraffin Wax, Handmade Multicolour Design | Unique Handmade Craftsmanship And Vibrant Aesthetic</h3>
+        <div class="specs"><span><b>Wax:</b> Paraffin</span></div>
+        <p class="desc">Crafted with paraffin wax designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00483.jpg" alt="Wholesale Colorful modeling candles Curved spiral cake candles Macaron color creative children birthday" />
+        <span class="badge-id">CAN-00483</span>
+        <span class="badge-cat">Other</span>
+      </div>
+      <div class="card-body">
+        <h3>Wholesale Colorful modeling candles Curved spiral cake candles Macaron color creative children birthday</h3>
+        <div class="specs"><span>Handcrafted Candle Collection</span></div>
+        <p class="desc">Curated other candle designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00077.jpg" alt="Natural candles and incense" />
+        <span class="badge-id">CAN-00077</span>
+        <span class="badge-cat">Other</span>
+      </div>
+      <div class="card-body">
+        <h3>Natural candles and incense</h3>
+        <div class="specs"><span>Handcrafted Candle Collection</span></div>
+        <p class="desc">Manufacturer/Producer (Founded 2000, Europe delivery). Eco-products, corporate gifts and promotional items made in France</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00581.jpg" alt="Traditional Church Candles" />
+        <span class="badge-id">CAN-00581</span>
+        <span class="badge-cat">Religious / Traditional</span>
+      </div>
+      <div class="card-body">
+        <h3>Traditional Church Candles</h3>
+        <div class="specs"><span>Handcrafted Candle Collection</span></div>
+        <p class="desc">Curated religious / traditional candle designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+      </div>
+      <div class="page-footer">
+        <span>SCENT. SPARK. SERENITY.</span>
+        <span>@justbreath_____</span>
+      </div>
+    </section>
+    
+
+    <section class="page catalog-page">
+      <div class="page-header">
+        <span>JUST <em>breathe</em> &bull; Product Portfolio</span>
+        <span>Page 31</span>
+      </div>
+      <div class="grid">
+        
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00770.jpg" alt="Candle Box &#x27;Christmas Miracle&#x27; - beeswax candles with religious figurines" />
+        <span class="badge-id">CAN-00770</span>
+        <span class="badge-cat">Religious / Traditional</span>
+      </div>
+      <div class="card-body">
+        <h3>Candle Box &#x27;Christmas Miracle&#x27; - beeswax candles with religious figurines</h3>
+        <div class="specs"><span><b>Wax:</b> Beeswax</span></div>
+        <p class="desc">Crafted with beeswax wax designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="file:///D:/Python_Projects/Candle%20-%20justbreath/data/pdf_images_hq/CAN-00855.jpg" alt="Beeswax Long, Thin Conical Church Candle - Dripless Beeswax, Smokeless, Conical Candles – Church Prayer Candles" />
+        <span class="badge-id">CAN-00855</span>
+        <span class="badge-cat">Religious / Traditional</span>
+      </div>
+      <div class="card-body">
+        <h3>Beeswax Long, Thin Conical Church Candle - Dripless Beeswax, Smokeless, Conical Candles – Church Prayer Candles</h3>
+        <div class="specs"><span><b>Wax:</b> Beeswax</span></div>
+        <p class="desc">Crafted with beeswax wax designed for home fragrance, gifting, and bespoke hospitality spaces.</p>
+      </div>
+    </article>
+    
+      </div>
+      <div class="page-footer">
+        <span>SCENT. SPARK. SERENITY.</span>
+        <span>@justbreath_____</span>
+      </div>
+    </section>
+    
+</body>
+</html>

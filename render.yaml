@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: justbreath-candles
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: website
