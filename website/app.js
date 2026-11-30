@@ -9,7 +9,6 @@
     search: document.getElementById("search-input"),
     cat: document.getElementById("filter-category"),
     wax: document.getElementById("filter-wax"),
-    platform: document.getElementById("filter-platform"),
     sort: document.getElementById("sort-by"),
     hasImage: document.getElementById("filter-has-image"),
     reset: document.getElementById("reset-filters"),
@@ -39,6 +38,21 @@
     return "₹" + Number(val).toLocaleString("en-IN", { maximumFractionDigits: 2 });
   }
 
+  function buildDescription(p) {
+    if (p.description && p.description.length >= 25) return p.description;
+    const parts = [];
+    if (p.wax_type && p.wax_type !== "Unknown") parts.push(`Crafted with ${p.wax_type.toLowerCase()} wax`);
+    else parts.push(`Handcrafted ${(p.category || "artisan").toLowerCase()} candle`);
+    if (p.candle_type && p.candle_type !== "Other") parts.push(`in a ${p.candle_type.toLowerCase()} format`);
+    const details = [];
+    if (p.fragrance) details.push(`${p.fragrance} fragrance`);
+    if (p.weight_g) details.push(`${p.weight_g}g net weight`);
+    if (p.burn_time_h) details.push(`up to ${p.burn_time_h} hours burn time`);
+    if (p.pack_size) details.push(`pack of ${p.pack_size}`);
+    if (p.colour) details.push(`${p.colour.toLowerCase()} finish`);
+    return parts.join(" ") + (details.length ? " featuring " + details.join(", ") + "." : " for retail, gifting, and bespoke hospitality.");
+  }
+
   async function init() {
     try {
       const resp = await fetch("data/catalogue.json");
@@ -46,17 +60,23 @@
       allProducts = data.products || [];
 
       document.getElementById("stat-products").textContent = (data.stats?.total_products || allProducts.length).toLocaleString();
-      document.getElementById("stat-listings").textContent = (data.stats?.total_listings || 0).toLocaleString();
-      document.getElementById("stat-suppliers").textContent = (data.stats?.total_suppliers || 0).toLocaleString();
       document.getElementById("nav-count").textContent = allProducts.length.toLocaleString();
 
       populateSelect(els.cat, data.stats?.categories || [], "All Categories");
       populateSelect(els.wax, data.stats?.wax_types || [], "All Wax Types");
-      populateSelect(els.platform, data.stats?.platforms || [], "All Platforms");
+
+      const params = new URLSearchParams(window.location.search);
+      const qParam = params.get("q");
+      const pidParam = params.get("product");
+      if (qParam) els.search.value = qParam;
 
       applyFilters();
+
+      if (pidParam) {
+        openModal(pidParam);
+      }
     } catch (err) {
-      els.summaryTop.textContent = "Failed to load catalogue.json. Please serve via a local web server.";
+      els.summaryTop.textContent = "Failed to load catalogue.json.";
       console.error(err);
     }
   }
@@ -76,27 +96,15 @@
     const q = els.search.value.trim().toLowerCase();
     const cat = els.cat.value;
     const wax = els.wax.value;
-    const plat = els.platform.value;
     const imgOnly = els.hasImage.checked;
     const sortBy = els.sort.value;
 
     filtered = allProducts.filter((p) => {
       if (cat && p.category !== cat) return false;
       if (wax && p.wax_type !== wax) return false;
-      if (plat && !(p.platforms || []).includes(plat)) return false;
       if (imgOnly && !p.image_url) return false;
       if (q) {
-        const hay = [
-          p.id,
-          p.name,
-          p.category,
-          p.wax_type,
-          p.fragrance,
-          p.brand,
-          p.country,
-          ...(p.platforms || []),
-          ...(p.listings || []).map((l) => l.supplier_name || ""),
-        ]
+        const hay = [p.id, p.name, p.category, p.wax_type, p.fragrance, p.colour, p.description]
           .filter(Boolean)
           .join(" ")
           .toLowerCase();
@@ -152,12 +160,12 @@
       .join(" • ");
 
     const media = p.image_url
-      ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+      ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
          <div class="card-fallback" style="display:none;"><img src="assets/logo.jpg" alt="JUST breathe" /><span>${esc(p.category)}</span></div>`
       : `<div class="card-fallback"><img src="assets/logo.jpg" alt="JUST breathe" /><span>${esc(p.category)}</span></div>`;
 
-    const platBadge = (p.platforms || []).slice(0, 2).join(", ");
-    const moqLabel = p.min_moq != null ? `MOQ: ${p.min_moq}` : `${(p.listings || []).length} listing(s)`;
+    const waxBadge = p.wax_type && p.wax_type !== "Unknown" ? `${p.wax_type} Wax` : p.candle_type;
+    const moqLabel = p.min_moq != null ? `MOQ: ${p.min_moq} ${p.moq_unit || ""}` : "Custom MOQ";
 
     return `
       <article class="product-card" data-pid="${esc(p.id)}">
@@ -168,7 +176,7 @@
         <div class="card-body">
           <div class="card-tags">
             <span class="tag">${esc(p.category)}</span>
-            ${platBadge ? `<span class="tag tag-amber">${esc(platBadge)}</span>` : ""}
+            ${waxBadge && waxBadge !== "Other" ? `<span class="tag tag-amber">${esc(waxBadge)}</span>` : ""}
           </div>
           <h3 class="card-title">${esc(p.name)}</h3>
           <div class="card-specs">${esc(specs || p.candle_type || "Artisanal Candle")}</div>
@@ -210,33 +218,12 @@
     if (!p) return;
 
     const imgHtml = p.image_url
-      ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}" class="modal-img" onerror="this.src='assets/logo.jpg';" />`
+      ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}" class="modal-img" referrerpolicy="no-referrer" onerror="this.src='assets/logo.jpg';" />`
       : `<img src="assets/logo.jpg" alt="JUST breathe" class="modal-img" />`;
 
-    const listingsRows = (p.listings || [])
-      .map((l) => {
-        const origPrice =
-          l.price_min != null
-            ? `${esc(l.currency || "")} ${l.price_min}${l.price_max && l.price_max !== l.price_min ? "–" + l.price_max : ""}`
-            : "—";
-        const inrPrice = l.inr_min != null ? formatINR(l.inr_min) : "—";
-        const moq = l.moq != null ? `${l.moq} ${esc(l.moq_unit || "")}` : "—";
-        const sup = l.supplier_name
-          ? `${esc(l.supplier_name)}${l.supplier_country ? " (" + esc(l.supplier_country) + ")" : ""}`
-          : esc(l.supplier_country || "—");
-        const link = l.url ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">View &rarr;</a>` : "—";
-        return `
-          <tr>
-            <td><strong>${esc(l.platform)}</strong></td>
-            <td>${origPrice}</td>
-            <td>${inrPrice}</td>
-            <td>${moq}</td>
-            <td>${sup}</td>
-            <td>${link}</td>
-          </tr>
-        `;
-      })
-      .join("");
+    const desc = buildDescription(p);
+    const shareUrl = `${window.location.origin}/?product=${encodeURIComponent(p.id)}`;
+    const waText = encodeURIComponent(`Hi JUST breathe, I'm interested in ${p.id} (${p.name}). Please share wholesale pricing & customisation details.`);
 
     els.modalBody.innerHTML = `
       <div class="modal-top">
@@ -247,34 +234,30 @@
           <div class="spec-grid">
             <div class="spec-item"><span>Wax Type:</span> <strong>${esc(p.wax_type || "Unknown")}</strong></div>
             <div class="spec-item"><span>Candle Type:</span> <strong>${esc(p.candle_type || "Other")}</strong></div>
-            <div class="spec-item"><span>Fragrance:</span> <strong>${esc(p.fragrance || "—")}</strong></div>
-            <div class="spec-item"><span>Weight:</span> <strong>${p.weight_g ? p.weight_g + " g" : "—"}</strong></div>
+            <div class="spec-item"><span>Fragrance:</span> <strong>${esc(p.fragrance || "Customisable")}</strong></div>
+            <div class="spec-item"><span>Weight:</span> <strong>${p.weight_g ? p.weight_g + " g" : "Custom"}</strong></div>
             <div class="spec-item"><span>Burn Time:</span> <strong>${p.burn_time_h ? p.burn_time_h + " hrs" : "—"}</strong></div>
-            <div class="spec-item"><span>Pack Size:</span> <strong>${p.pack_size || "—"}</strong></div>
-            <div class="spec-item"><span>Colour:</span> <strong>${esc(p.colour || "—")}</strong></div>
-            <div class="spec-item"><span>Origin:</span> <strong>${esc(p.country || "—")}</strong></div>
+            <div class="spec-item"><span>Pack Size:</span> <strong>${p.pack_size || "1 pc / Custom"}</strong></div>
+            <div class="spec-item"><span>Indicative Price:</span> <strong>${formatINR(p.min_inr)} ${p.price_unit ? "(" + esc(p.price_unit) + ")" : ""}</strong></div>
+            <div class="spec-item"><span>MOQ:</span> <strong>${p.min_moq != null ? p.min_moq + " " + esc(p.moq_unit || "") : "Flexible / Sample Ready"}</strong></div>
           </div>
-          ${p.description ? `<p style="font-size:0.88rem;color:var(--muted);margin:10px 0 16px;">${esc(p.description)}</p>` : ""}
-          <button class="btn btn-primary" id="modal-enquire-btn" data-pid="${esc(p.id)}" data-pname="${esc(p.name)}">
-            Request Wholesale Quote for ${esc(p.id)}
-          </button>
+          <p style="font-size:0.9rem;color:var(--muted);margin:10px 0 18px;">${esc(desc)}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button class="btn btn-primary" id="modal-enquire-btn" data-pid="${esc(p.id)}" data-pname="${esc(p.name)}">
+              Request Quote
+            </button>
+            <a href="https://wa.me/918105180539?text=${waText}" target="_blank" rel="noopener" class="btn btn-outline">
+              WhatsApp Studio
+            </a>
+            <button class="btn btn-ghost" id="modal-share-btn" data-url="${esc(shareUrl)}" data-title="${esc(p.name)}">
+              Share Product
+            </button>
+          </div>
+          <div id="share-toast" style="margin-top:10px;font-size:0.82rem;color:var(--forest);font-weight:600;" hidden></div>
         </div>
       </div>
-      <h3 style="font-size:1.35rem;margin-bottom:6px;">Source Listings &amp; Supplier Benchmarks (${(p.listings || []).length})</h3>
-      <div style="overflow-x:auto;">
-        <table class="listings-table">
-          <thead>
-            <tr>
-              <th>Platform</th>
-              <th>Listed Price</th>
-              <th>INR Equiv.</th>
-              <th>MOQ</th>
-              <th>Supplier</th>
-              <th>Link</th>
-            </tr>
-          </thead>
-          <tbody>${listingsRows || '<tr><td colspan="6">No source listings linked.</td></tr>'}</tbody>
-        </table>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:16px;font-size:0.85rem;color:var(--muted);">
+        <strong style="color:var(--forest);">Private Label &amp; Custom Manufacturing:</strong> Available with custom fragrance blends, branded labels, bespoke gift boxes, and worldwide export. Contact <strong>+91 8105180539</strong> or <strong>candles@trivastu.com</strong>.
       </div>
     `;
     els.modal.hidden = false;
@@ -288,7 +271,6 @@
   els.search.addEventListener("input", applyFilters);
   els.cat.addEventListener("change", applyFilters);
   els.wax.addEventListener("change", applyFilters);
-  els.platform.addEventListener("change", applyFilters);
   els.sort.addEventListener("change", applyFilters);
   els.hasImage.addEventListener("change", applyFilters);
 
@@ -296,7 +278,6 @@
     els.search.value = "";
     els.cat.value = "";
     els.wax.value = "";
-    els.platform.value = "";
     els.sort.value = "default";
     els.hasImage.checked = false;
     applyFilters();
@@ -325,14 +306,37 @@
     if (card) openModal(card.getAttribute("data-pid"));
   });
 
-  els.modalBody.addEventListener("click", (e) => {
-    const btn = e.target.closest("#modal-enquire-btn");
-    if (!btn) return;
-    const pid = btn.getAttribute("data-pid");
-    const pname = btn.getAttribute("data-pname");
-    document.getElementById("eq-product").value = `${pid} — ${pname}`;
-    closeModal();
-    document.getElementById("enquiry").scrollIntoView({ behavior: "smooth" });
+  els.modalBody.addEventListener("click", async (e) => {
+    const enqBtn = e.target.closest("#modal-enquire-btn");
+    if (enqBtn) {
+      const pid = enqBtn.getAttribute("data-pid");
+      const pname = enqBtn.getAttribute("data-pname");
+      document.getElementById("eq-product").value = `${pid} — ${pname}`;
+      closeModal();
+      document.getElementById("enquiry").scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+
+    const shareBtn = e.target.closest("#modal-share-btn");
+    if (shareBtn) {
+      const url = shareBtn.getAttribute("data-url");
+      const title = shareBtn.getAttribute("data-title");
+      const toast = document.getElementById("share-toast");
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: `${title} | JUST breathe`, url });
+          return;
+        } catch (_) {}
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        toast.textContent = `Share link copied: ${url}`;
+        toast.hidden = false;
+      } catch (_) {
+        toast.textContent = `Share URL: ${url}`;
+        toast.hidden = false;
+      }
+    }
   });
 
   els.modalClose.addEventListener("click", closeModal);
@@ -344,9 +348,15 @@
   els.enquiryForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const name = document.getElementById("eq-name").value.trim();
+    const contact = document.getElementById("eq-contact").value.trim();
     const prod = document.getElementById("eq-product").value.trim() || "Candle Catalogue";
+    const qty = document.getElementById("eq-qty").value.trim() || "TBD";
+    const notes = document.getElementById("eq-notes").value.trim();
+    const msg = encodeURIComponent(
+      `New Candle Enquiry from ${name} (${contact})\nProduct: ${prod}\nQuantity: ${qty}\nNotes: ${notes}`
+    );
     els.enquiryStatus.hidden = false;
-    els.enquiryStatus.textContent = `Thank you, ${name}! Your enquiry for "${prod}" has been recorded. You can also DM @justbreath_____ on Instagram for instant assistance.`;
+    els.enquiryStatus.innerHTML = `Thank you, ${esc(name)}! <a href="https://wa.me/918105180539?text=${msg}" target="_blank" rel="noopener" style="color:#065f46;text-decoration:underline;">Send directly on WhatsApp (+91 8105180539)</a> or email <a href="mailto:candles@trivastu.com?subject=Quote%20Request&body=${msg}" style="color:#065f46;text-decoration:underline;">candles@trivastu.com</a>.`;
     els.enquiryForm.reset();
   });
 

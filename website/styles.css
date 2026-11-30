@@ -405,6 +405,23 @@ section { padding: 72px 0; }
 .reviewer strong { display: block; font-size: 0.9rem; color: var(--forest); }
 .reviewer span { font-size: 0.78rem; color: var(--muted); }
 
+/* FAQ */
+.faq { background: var(--bg); }
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+}
+.faq-item h3 { font-size: 1.3rem; margin-bottom: 8px; }
+.faq-item p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.faq-item a { color: var(--forest); font-weight: 600; }
+
 /* Enquiry */
 .enquiry-grid {
   display: grid;
@@ -561,7 +578,7 @@ section { padding: 72px 0; }
   .hero-grid, .enquiry-grid, .modal-top { grid-template-columns: 1fr; }
   .hero-stats { grid-template-columns: repeat(2, 1fr); }
   .product-grid { grid-template-columns: repeat(2, 1fr); }
-  .reviews-grid { grid-template-columns: 1fr; }
+  .reviews-grid, .faq-grid { grid-template-columns: 1fr; }
   .form-row { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
