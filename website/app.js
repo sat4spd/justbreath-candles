@@ -246,7 +246,7 @@
             <button class="btn btn-primary" id="modal-enquire-btn" data-pid="${esc(p.id)}" data-pname="${esc(p.name)}">
               Request Quote
             </button>
-            <a href="https://wa.me/918105180539?text=${waText}" target="_blank" rel="noopener" class="btn btn-outline">
+            <a href="https://wa.me/918987757881?text=${waText}" target="_blank" rel="noopener" class="btn btn-outline">
               WhatsApp Studio
             </a>
             <button class="btn btn-ghost" id="modal-share-btn" data-url="${esc(shareUrl)}" data-title="${esc(p.name)}">
@@ -257,7 +257,7 @@
         </div>
       </div>
       <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:16px;font-size:0.85rem;color:var(--muted);">
-        <strong style="color:var(--forest);">Private Label &amp; Custom Manufacturing:</strong> Available with custom fragrance blends, branded labels, bespoke gift boxes, and worldwide export. Contact <strong>+91 8105180539</strong> or <strong>candles@trivastu.com</strong>.
+        <strong style="color:var(--forest);">Private Label &amp; Custom Manufacturing:</strong> Available with custom fragrance blends, branded labels, bespoke gift boxes, and worldwide export. Contact <strong>+91 8987757881</strong> or <strong>candles@trivastu.com</strong>.
       </div>
     `;
     els.modal.hidden = false;
@@ -381,11 +381,11 @@
       });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       els.enquiryStatus.hidden = false;
-      els.enquiryStatus.innerHTML = `Thank you, ${esc(name)}! Your enquiry has been sent to <strong>candles@trivastu.com</strong>. Need faster help? <a href="https://wa.me/918105180539?text=${msg}" target="_blank" rel="noopener" style="color:#065f46;text-decoration:underline;">Chat on WhatsApp (+91 8105180539)</a>.`;
+      els.enquiryStatus.innerHTML = `Thank you, ${esc(name)}! Your enquiry has been sent to <strong>candles@trivastu.com</strong>. Need faster help? <a href="https://wa.me/918987757881?text=${msg}" target="_blank" rel="noopener" style="color:#065f46;text-decoration:underline;">Chat on WhatsApp (+91 8987757881)</a>.`;
       els.enquiryForm.reset();
     } catch (_) {
       els.enquiryStatus.hidden = false;
-      els.enquiryStatus.innerHTML = `Could not auto-send right now. Please <a href="https://wa.me/918105180539?text=${msg}" target="_blank" rel="noopener" style="color:#065f46;text-decoration:underline;">send via WhatsApp (+91 8105180539)</a> or <a href="mailto:candles@trivastu.com?subject=Quote%20Request&body=${msg}" style="color:#065f46;text-decoration:underline;">email candles@trivastu.com</a>.`;
+      els.enquiryStatus.innerHTML = `Could not auto-send right now. Please <a href="https://wa.me/918987757881?text=${msg}" target="_blank" rel="noopener" style="color:#065f46;text-decoration:underline;">send via WhatsApp (+91 8987757881)</a> or <a href="mailto:candles@trivastu.com?subject=Quote%20Request&body=${msg}" style="color:#065f46;text-decoration:underline;">email candles@trivastu.com</a>.`;
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
